@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>哮喘教育</title>
+<style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f8ff;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #1a73e8; /* 莱茵科技风的蓝色 */
+            color: #ffffff;
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 4px solid #003366;
+        }
+        nav {
+            text-align: center;
+            margin-top: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            margin: 0 20px;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        nav a:hover {
+            color: #00aaff;
+        }
+        .main-content {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .main-content h1 {
+            font-size: 36px;
+            color: #003366;
+        }
+        .intro, .video-section, .self-test, .prevention, .factors {
+            margin-top: 30px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        .intro img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .video-section iframe {
+            max-width: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+        .self-test {
+            background-color: #e8f4fe;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .prevention {
+            margin-top: 30px;
+        }
+        .factors {
+            margin-top: 20px;
+        }
+        .factor {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+        .factor img {
+            max-width: 200px;
+            margin-right: 20px;
+            border-radius: 8px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #003366;
+            color: #ffffff;
+            font-size: 14px;
+            position: relative;
+            margin-top: 50px; /* 增加间距，避免被内容遮挡 */
+            width: 100%;
+        }
+    </style>
+<style>
+  html { scroll-behavior: smooth; }
+  #backToTop {
+    position: fixed; bottom: 40px; right: 40px;
+    background: #1a73e8; color: #fff; border: none;
+    padding: 12px 18px; border-radius: 50%;
+    cursor: pointer; font-size: 18px;
+    display: none; transition: opacity 0.3s;
+  }
+  #backToTop:hover { background: #00aaff; }
+  .fade-in { animation: fadeIn 1s ease forwards; }
+  @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+  .menu-toggle {
+    display: none; font-size: 24px; cursor: pointer; color: #fff;
+  }
+  @media (max-width: 768px) {
+    nav { display: none; flex-direction: column; background: #1a73e8; }
+    nav.active { display: flex; }
+    .menu-toggle { display: block; margin-top: 10px; }
+  }
+</style>
+<style>
+.video-carousel {
+  position: relative;
+  max-width: 800px;
+  margin: auto;
+  overflow: hidden;
+}
+.video-container {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+.video-container iframe {
+  min-width: 100%;
+  height: 400px;
+  border-radius: 8px;
+}
+.video-carousel button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 2;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+.video-carousel button:hover {
+  background: rgba(0,0,0,0.8);
+}
+</style>
+
+<style>
+.dots {
+  text-align: center;
+  margin-top: 10px;
+}
+.dots span {
+  height: 12px;
+  width: 12px;
+  margin: 0 5px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.dots span.active {
+  background-color: #1a73e8;
+}
+</style>
+</head>
+<body>
+<header>
+<span class="menu-toggle">☰ 菜单</span><h1>了解哮喘，管理呼吸健康</h1>
+<nav>
+<a href="#intro">首页</a>
+<a href="#self-test">症状自测</a>
+<a href="#video-section">视频教程</a>
+<a href="#prevention">预防与治疗</a>
+</nav>
+</header>
+<div class="main-content">
+<!-- 哮喘介绍 -->
+<section class="intro" id="intro">
+<h1>哮喘介绍</h1>
+<p>哮喘是一种常见的慢性呼吸道疾病，其特点是气道长期处于炎症状态，导致气道狭窄和呼吸道反应性增高。哮喘通常会引发短暂的呼吸急促、喘息、咳嗽以及胸闷等症状，严重时可能影响日常生活。它会随着时间推移而反复发作，症状的严重程度和频率因人而异。</p>
+<img alt="肺部示意图" src="https://tse2-mm.cn.bing.net/th/id/OIP-C.GWKFZ5c2R7d4dISsaGeeigHaHa?w=188&amp;h=188&amp;c=7&amp;r=0&amp;o=7&amp;dpr=1.3&amp;pid=1.7&amp;rm=3"/>
+</section>
+<!-- 诱发因素 -->
+<section class="factors" id="factors">
+<h1>哮喘的诱发因素</h1>
+<div class="factor">
+<img alt="过敏原图片" src="https://th.bing.com/th/id/R.e7f1b9147f3352b48f00ed28304610eb?rik=1STqS1QA%2bPNaMw&amp;riu=http%3a%2f%2fp4.so.qhmsg.com%2ft017f3352b48f00ed28.jpg&amp;ehk=Br8l2vS5Q%2bPDNCMZ29kNjseuh1OusXom0rrxdPeY8JQ%3d&amp;risl=&amp;pid=ImgRaw&amp;r=0"/>
+<div>
+<h3>过敏原</h3>
+<p>过敏原如花粉、尘螨、宠物皮屑、霉菌等。这些过敏原刺激免疫系统，使气道炎症加剧，诱发哮喘症状。</p>
+</div>
+</div>
+<div class="factor">
+<img alt="环境污染图片" src="https://tse4-mm.cn.bing.net/th/id/OIP-C.mO7KYDlb_d68PDTIRyhF2QHaE8?w=263&amp;h=180&amp;c=7&amp;r=0&amp;o=7&amp;dpr=1.3&amp;pid=1.7&amp;rm=3"/>
+<div>
+<h3>环境污染</h3>
+<p>空气中的污染物，如烟雾、汽车尾气、工业废气等，尤其是在空气质量较差的城市地区，会加重哮喘患者的症状。</p>
+</div>
+</div>
+<div class="factor">
+<img alt="气候变化图片" src="https://tse3-mm.cn.bing.net/th/id/OIP-C.8SN9PygTO6mwArr72tJWkgHaHa?w=187&amp;h=187&amp;c=7&amp;r=0&amp;o=7&amp;dpr=1.3&amp;pid=1.7&amp;rm=3"/>
+<div>
+<h3>气候变化</h3>
+<p>寒冷空气、湿度变化或极端天气条件（如风暴）也可能成为哮喘的诱发因素。</p>
+</div>
+</div>
+<div class="factor">
+<img alt="运动诱发哮喘图片" src="https://tse1-mm.cn.bing.net/th/id/OIP-C.FukqTHT7aBHkLgnDpBzLjQAAAA?w=276&amp;h=184&amp;c=7&amp;r=0&amp;o=7&amp;dpr=1.3&amp;pid=1.7&amp;rm=3"/>
+<div>
+<h3>运动</h3>
+<p>一些哮喘患者在剧烈运动后，尤其是寒冷或干燥的环境中，可能出现症状加重的现象，这种类型的哮喘叫做运动诱发型哮喘。</p>
+</div>
+</div>
+<div class="factor">
+<img alt="病毒感染图片" src="https://ts1.tc.mm.bing.net/th/id/R-C.53bbbbf401629ae103dcd6f4c82fa346?rik=o6cD9glLhGlYbg&amp;riu=http%3a%2f%2fk.sinaimg.cn%2fn%2fsinakd20120%2f732%2fw1024h508%2f20240507%2f5c8f-354d6920ca8c51160186dc2df3ed8841.jpg%2fw700d1q75cms.jpg%3fby%3dcms_fixed_width&amp;ehk=u%2bA407%2fgqP4NvSgQ%2bENl58RlJOg9NzehCzg5nYRL6VA%3d&amp;risl=&amp;pid=ImgRaw&amp;r=0"/>
+<div>
+<h3>感冒或病毒感染</h3>
+<p>上呼吸道感染，尤其是由病毒引起的感冒或流感，常常会加重哮喘症状，甚至引发急性发作。</p>
+</div>
+</div>
+<div class="factor">
+<img alt="情绪压力图片" src="https://tse1-mm.cn.bing.net/th/id/OIP-C.5reoSyCCnVK6YDL3t0m_6AHaE5?w=286&amp;h=189&amp;c=7&amp;r=0&amp;o=7&amp;dpr=1.3&amp;pid=1.7&amp;rm=3"/>
+<div>
+<h3>情绪压力</h3>
+<p>情绪波动、压力或焦虑也能影响哮喘患者的病情，导致症状加重。</p>
+</div>
+</div>
+<div class="factor">
+<img alt="药物诱发图片" src="https://selfpage-gips.cdn.bcebos.com/0dd586ba01446bc6bc2f349d764fbd3c.jpg?x-bce-process=image/auto-orient,o_1/resize,w_1242,limit_1/quality,Q_86/format,f_auto/auto-orient,o_1"/>
+<div>
+<h3>药物</h3>
+<p>某些药物，特别是非甾体抗炎药（如阿司匹林），可能会引发一些哮喘患者的症状。</p>
+</div>
+</div>
+</section>
+<!-- 视频部分 -->
+<section class="video-section" id="video-section">
+<h1>相关视频</h1>
+<div class="video-carousel">
+<button class="prev">⟨</button>
+<div class="video-container">
+<iframe allowfullscreen="" frameborder="0" src="https://player.bilibili.com/player.html?bvid=BV1vu411p7vk"></iframe>
+<iframe allowfullscreen="" frameborder="0" src="https://player.bilibili.com/player.html?bvid=BV1z5411n7T1"></iframe>
+<iframe allowfullscreen="" frameborder="0" src="https://player.bilibili.com/player.html?bvid=BV1BG4y1a7TN"></iframe>
+</div>
+<button class="next">⟩</button>
+
+<div class="dots"></div>
+</div>
+</section>
+<!-- 自测工具 -->
+<section class="self-test" id="self-test">
+<h1>症状自测</h1>
+<p>通过选择症状，评估你是否可能患有哮喘。</p>
+<form id="asthmaTest">
+<label for="cough">咳嗽：</label>
+<input id="cough" name="symptom" type="checkbox" value="咳嗽"/><br/>
+<label for="wheeze">喘息：</label>
+<input id="wheeze" name="symptom" type="checkbox" value="喘息"/><br/>
+<label for="chestTightness">胸闷：</label>
+<input id="chestTightness" name="symptom" type="checkbox" value="胸闷"/><br/>
+<label for="shortnessOfBreath">呼吸急促：</label>
+<input id="shortnessOfBreath" name="symptom" type="checkbox" value="呼吸急促"/><br/>
+<input onclick="evaluateSymptoms()" type="button" value="提交"/>
+</form>
+<p id="result"></p>
+<script>
+            function evaluateSymptoms() {
+                var symptoms = [];
+                var checkboxes = document.querySelectorAll('input[name="symptom"]:checked');
+                checkboxes.forEach((checkbox) => {
+                    symptoms.push(checkbox.value);
+                });
+
+                var resultText = "你选择了以下症状：\n" + symptoms.join("\n");
+                if (symptoms.length >= 3) {
+                    resultText += "\n建议尽快就医，可能患有哮喘。";
+                } else {
+                    resultText += "\n症状较轻，建议观察。";
+                }
+
+                document.getElementById("result").innerText = resultText;
+            }
+        </script>
+</section>
+<!-- 预防与治疗 -->
+<section class="prevention" id="prevention">
+<h1>治疗与预防</h1>
+<p>正确的治疗方法和预防措施有助于控制哮喘症状。</p>
+<ul>
+<li>避免过敏原</li>
+<li>使用吸入药物</li>
+<li>保持空气质量</li>
+</ul>
+<ul>
+<li>避免接触过敏原，如尘螨、花粉和宠物皮屑。</li>
+<li>规范使用吸入型糖皮质激素等药物。</li>
+<li>定期复查肺功能，评估治疗效果。</li>
+<li>保持室内空气清洁，避免二手烟和空气污染。</li>
+<li>加强锻炼，提高免疫力，但要避免运动诱发哮喘。</li>
+</ul>
+</section>
+</div>
+<footer>
+<p>© 2025 哮喘教育网站 | 联系我们</p>
+</footer>
+<section class="intro" id="extra-imgs">
+<h1>哮喘相关医学示意图</h1>
+<img alt="气道示意对比图" src="https://pic1.zhimg.com/v2-92b89ddcd6f091c91b56dde01a3481e3_r.jpg" width="45%"/>
+<p>左为正常气道，右为哮喘患者的气道，炎症和黏液分泌导致明显狭窄。</p>
+</section>
+<button id="backToTop">↑</button>
+<script>
+  // 智能自测
+  function evaluateSymptoms() {
+    const checked = document.querySelectorAll('input[name="symptom"]:checked');
+    const result = document.getElementById("result");
+    let msg = "";
+    if (checked.length === 0) {
+      msg = "你没有选择任何症状。";
+    } else if (checked.length <= 2) {
+      msg = "症状较轻，请注意观察生活环境。";
+    } else if (checked.length === 3) {
+      msg = "中度风险，建议尽快咨询医生。";
+    } else {
+      msg = "高风险！请立即就医！";
+    }
+    result.innerText = msg;
+    result.classList.add("fade-in");
+  }
+
+  // 返回顶部按钮
+  const backToTop = document.getElementById("backToTop");
+  window.onscroll = () => {
+    if (document.documentElement.scrollTop > 200) {
+      backToTop.style.display = "block";
+    } else {
+      backToTop.style.display = "none";
+    }
+  };
+  backToTop.onclick = () => window.scrollTo({top: 0, behavior: "smooth"});
+
+  // 折叠菜单
+  const menuToggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("nav");
+  if (menuToggle && nav) {
+    menuToggle.addEventListener("click", () => {
+      nav.classList.toggle("active");
+    });
+  }
+</script>
+
+
+<script>
+const videoContainer = document.querySelector('.video-container');
+const videos = document.querySelectorAll('.video-container iframe');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+const dotsContainer = document.querySelector('.dots');
+
+let index = 0;
+
+// 初始化小圆点
+videos.forEach((_, i) => {
+  const dot = document.createElement('span');
+  dot.addEventListener('click', () => showVideo(i));
+  dotsContainer.appendChild(dot);
+});
+const dots = document.querySelectorAll('.dots span');
+
+function updateDots() {
+  dots.forEach(dot => dot.classList.remove('active'));
+  dots[index].classList.add('active');
+}
+
+function showVideo(i) {
+  if (i < 0) i = videos.length - 1;
+  if (i >= videos.length) i = 0;
+  index = i;
+  videoContainer.style.transform = `translateX(-${index * 100}%)`;
+  updateDots();
+}
+
+// 手动切换
+prevBtn.addEventListener('click', () => showVideo(index - 1));
+nextBtn.addEventListener('click', () => showVideo(index + 1));
+
+// 初始化显示第一个视频
+showVideo(0);
+</script>
+</body>
+</html>
